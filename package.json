@@ -1,0 +1,27 @@
+{
+  "name": "starex_backend",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/vipin8797/starex_backend#readme",
+  "bugs": {
+    "url": "https://github.com/vipin8797/starex_backend/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vipin8797/starex_backend.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "start": "nodemon node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "mongoose": "^9.1.2",
+    "nodemon": "^3.1.11"
+  }
+}
