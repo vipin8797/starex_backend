@@ -1,41 +1,40 @@
 const mongoose = require("mongoose");
 
 const courseSchema = new mongoose.Schema({
-  name: {
+  university: {
     type: String,
     required: true
   },
 
-  streamAllowed: {
-    type: [String], // ["PCM", "PCB", "Commerce", "Arts"]
-    required: true
-  },
-
-  minMarks: {
-    type: Number,
-    required: true
-  },
-
-  entranceExams: {
-    type: [String] // ["JEE", "CUET", "NEET"]
-  },
-
-  interests: {
-    type: [String] // ["Tech", "Medical", "Finance"]
-  },
-
-  careerPaths: {
-    type: [String] // ["Software Engineer", "Researcher"]
-  },
-
-  difficultyLevel: {
+  schoolName: {
     type: String,
-    enum: ["Low", "Medium", "High"]
+    required: true
   },
 
-  description: String
+  courseName: {
+    type: String,
+    required: true
+  },
+
+  duration: {
+    type: String,
+    required: true
+  },
+
+  eligibilityText: {
+    type: String,
+    required: true
+  },
+
+  allowedStreams: {
+    type: [String], // ["PCM", "PCB", "Any"]
+    required: true
+  },
+
+  feePerYear: {
+    type: String // keep string, fees are ranges
+  }
 });
-
 
 const Course = mongoose.model("Course", courseSchema);
 module.exports = Course;

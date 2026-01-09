@@ -52,33 +52,38 @@ app.get("/api/courses", async(req,res)=>{
 })
 
 
-//Get Course by filter
+// Get courses by stream only
 app.post("/api/recommend", async (req, res) => {
-  const { stream, minMarks, maxMarks, interests = [] } = req.body;
+  const stream = req.body.stream?.trim().toUpperCase();
 
-  if (!stream || minMarks === undefined || maxMarks === undefined) {
-    return res.status(400).json({ error: "Invalid input" });
+  if (!stream) {
+    return res.status(400).json({ error: "Stream is required" });
   }
 
-  const query = {
-    streamAllowed: { $in: [stream] },
-    minMarks: { $lte: maxMarks }
-  };
+  try {
+    const courses = await Course.find({
+      $or: [
+        { allowedStreams: stream },
+        { allowedStreams: "Any" }
+      ]
+    })
+    .select(
+      "university schoolName courseName duration eligibilityText feePerYear"
+    )
+    .sort({ schoolName: 1, courseName: 1 });
 
-  if (interests.length) {
-    query.interests = { $in: interests };
+    res.json({
+      input: { stream },
+      count: courses.length,
+      courses
+    });
+
+  } catch (err) {
+    console.error("Recommend API error:", err);
+    res.status(500).json({ error: "Internal server error" });
   }
-
-  const courses = await Course.find(query).select(
-    "name minMarks careerPaths description"
-  );
-
-  res.json({
-    input: { stream, minMarks, maxMarks },
-    count: courses.length,
-    courses
-  });
 });
+
 
 
 
