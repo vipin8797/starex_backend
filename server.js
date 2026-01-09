@@ -67,9 +67,6 @@ app.post("/api/recommend", async (req, res) => {
         { allowedStreams: "Any" }
       ]
     })
-    .select(
-      "university schoolName courseName duration eligibilityText feePerYear"
-    )
     .sort({ schoolName: 1, courseName: 1 });
 
     res.json({

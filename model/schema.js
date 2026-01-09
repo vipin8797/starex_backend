@@ -32,7 +32,17 @@ const courseSchema = new mongoose.Schema({
   },
 
   feePerYear: {
-    type: String // keep string, fees are ranges
+    type: String
+  },
+
+  futureScope: {
+    type: [String], // career outcomes
+    default: []
+  },
+
+  topRecruiters: {
+    type: [String], // companies / orgs
+    default: []
   }
 });
 
